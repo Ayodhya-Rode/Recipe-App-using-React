@@ -1,0 +1,129 @@
+
+.footer {
+    background-color: whitesmoke;
+  color: black;
+  padding: 40px 20px 20px 20px;
+  font-family: 'Comic Neue', cursive;
+}
+
+.footer-container {
+  display: grid;
+
+grid-template-columns: 6fr 6fr;  
+    padding: 1rem 4rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.footer-about,
+.footer-contact {
+  flex: 1 1 300px;
+}
+
+.footer-container .about-me {
+ color: #1e90ff;
+}
+
+.footer-container .contact-me {
+  color: #1e90ff; 
+}
+
+
+.footer h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.footer p, 
+.footer a {
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.social-icons a:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  padding-top: 15px;
+}
+
+.social-links {
+  margin-top: 10px;
+ 
+  font-weight: bold;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: #ff0000;
+  transition: color 0.3s ease;
+  padding: 10px;
+}
+
+.social-links a:hover {
+  color:red
+}
+
+
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    /* align-items: center;
+    text-align: center; */
+  }
+
+  .footer-about,
+  .footer-contact {
+    flex: 1 1 100%;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+
+/* 0px to 480px: Footer stacks vertically */
+@media (max-width: 480px) {
+  .footer-container {
+    display: flex;            /* use flex for easy stacking */
+    flex-direction: column;   /* stack sections vertically */
+    gap: 15px;                /* space between About Me and Contact Me */
+    align-items: center;      /* center content horizontally */
+    text-align: center;       /* center text */
+    padding: 20px;            /* optional padding */
+  }
+
+  .footer-container > div {
+    width: 100%;              /* each section takes full width */
+  }
+
+  .footer-container p {
+    font-size: 14px;          /* optional smaller text on small screens */
+  }
+}
+

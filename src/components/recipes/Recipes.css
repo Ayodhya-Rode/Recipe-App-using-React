@@ -1,0 +1,187 @@
+.card-containear {
+    display: grid;
+    grid-template-columns: 3fr 3fr 3fr 3fr;
+    gap: 50px;
+    margin: 90px 40px;
+    padding: 20px;
+    box-sizing: border-box; 
+    text-align: center;
+    overflow-x: auto;
+    background-color: rgb(248, 248, 244);
+}
+
+.main-containear {
+    height: 420px;
+    width: 300px;
+    background: linear-gradient(to right, rgba(205, 181, 181, 0.479), #f3f0efbc, #ebe8dfc3); 
+    box-shadow: 8px 8px 8px 2px rgba(0, 0, 0, 0.2); 
+    transition: transform 0.3s ease;
+}
+
+.main-containear:hover {
+    transform: scale(1.02);
+}
+
+.main-containear .details {
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;   
+    align-items: center;     
+    gap: 10px;                
+}
+
+.img-containear {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative; /* for like button positioning */
+}
+
+.img-containear img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0%;
+    transition: all 0.5s ease;
+}
+
+.img-containear:hover img {
+    animation: circleFlip 1.5s forwards;
+}
+
+@keyframes circleFlip {
+    0% {
+        transform: scale(1) rotateY(0deg);
+        border-radius: 0%;
+    }
+    30% {
+        transform: scale(0.5) rotateY(90deg); 
+        border-radius: 50%;
+    }
+    60% {
+        transform: scale(0.5) rotateY(180deg); 
+        border-radius: 50%;
+    }
+    100% {
+        transform: scale(1) rotateY(0deg); 
+        border-radius: 0%; 
+    }
+}
+
+/* ===== See Recipe Button ===== */
+.see-recipe-btn {
+    margin-top: 10px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: bold;
+    font-size: 14px;
+    background: linear-gradient(to right, #f2c911, #ff6a00);
+    border: 2px solid orange;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.see-recipe-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #ff6a00, #f2c911);
+}
+
+.see-recipe-btn:active {
+    transform: scale(0.9);
+}
+
+/* ===== View Recipe Button ===== */
+#view-btn {
+    padding: 5px 10px;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff6c04, #f2c911); 
+    color: black;
+    border: transparent;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+
+.like-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(50, 50, 50, 0.527); /* dark grey with slight transparency */
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    z-index: 10;
+}
+
+.like-btn:hover {
+    transform: scale(1.2);
+    background: rgba(21, 21, 21, 0.8); /* slightly darker on hover */
+}
+
+.like-btn svg {
+    pointer-events: none;
+    color: grey; /* default color of heart icon */
+}
+
+.like-btn.liked svg {
+    color: red; /* liked state */
+}
+
+/* 481px to 768px: 2 columns */
+@media (max-width: 768px) and (min-width: 481px) {
+  .card-containear {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 40px 20px;
+    padding: 15px;
+  }
+
+  .main-containear {
+    width: 100%;
+    height: auto;
+  }
+
+  .img-containear {
+    width: 100%;
+    height: 250px;
+  }
+}
+
+/* 0px to 480px: 1 column */
+@media (max-width: 480px) {
+  .card-containear {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 30px 10px;
+    padding: 10px;
+  }
+
+  .main-containear {
+    width: 100%;
+    height: auto;
+  }
+
+  .img-containear {
+    width: 100%;
+    height: 200px;
+  }
+
+  .details {
+    gap: 8px;
+  }
+
+  .see-recipe-btn,
+  #view-btn {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}

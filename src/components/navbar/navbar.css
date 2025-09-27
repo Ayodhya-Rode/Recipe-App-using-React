@@ -1,0 +1,64 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  background-color: #fffafad0;
+  height: 100px;
+}
+
+#image-div {
+  height: 100px;
+  width: 100px;
+}
+
+#image-div img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+nav div:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
+
+
+nav div:nth-child(2) a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav div:nth-child(2) a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ff6b6b; 
+  transition: width 0.3s ease;
+}
+
+nav div:nth-child(2) a:hover::after {
+  width: 100%;
+}
+
+nav div:nth-child(2) a:hover {
+  color: #ff6b6b; /* hover color */
+}
+
+
+
+
+
+
+
+
+
+
